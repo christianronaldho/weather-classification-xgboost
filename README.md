@@ -1,63 +1,30 @@
-# CuacaInsight - Prediksi Tipe Cuaca
+# Weather Classification with XGBoost
 
-Aplikasi Streamlit untuk memprediksi tipe cuaca menggunakan model machine learning XGBoost. Aplikasi menampilkan hasil prediksi, tingkat keyakinan, peluang tiap kelas, alasan prediksi, skor risiko, rekomendasi aktivitas, prediksi batch CSV, riwayat prediksi, dan evaluasi model.
+A Streamlit app and training pipeline for classifying weather observations as cloudy, rainy, snowy or sunny. The interface supports both individual predictions and CSV uploads and shows model scores and evaluation metrics.
 
-## Struktur Deploy
+[Coursework write-up](https://christian-ronaldho.vercel.app/proyek/klasifikasi-cuaca/)
 
-```txt
-app.py
-requirements.txt
-runtime.txt
-weather_classification_data.csv
-models/
-  metrics.json
-  weather_xgboost.joblib
-src/
-  train_model.py
-.streamlit/
-  config.toml
-```
+## Results
 
-## Jalankan Lokal
+The deployed-app artifact records **91.59% accuracy** and **0.916 macro F1** on a stratified 2,640-row test split from 13,200 records. See [the full report](models/metrics.json) for per-class precision, recall and F1. The portfolio write-up reports the team's separate classroom model comparison. This classifier uses weather observations as inputs. It is a coursework demo for exploring model predictions.
+
+## Run locally
+
+Use Python 3.11 as specified in `runtime.txt`.
 
 ```bash
-streamlit run app.py
-```
-
-Jika memakai Conda lokal:
-
-```bash
+python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-## Deploy ke Streamlit Community Cloud
+## Train and evaluate
 
-1. Buat repository GitHub baru, misalnya `cuaca-insight`.
-2. Upload isi folder proyek ini ke root repository. Jangan upload file `.zip`.
-3. Pastikan file berikut ikut ter-upload:
-   - `app.py`
-   - `requirements.txt`
-   - `runtime.txt`
-   - `.streamlit/config.toml`
-   - `models/weather_xgboost.joblib`
-   - `models/metrics.json`
-   - `weather_classification_data.csv`
-4. Buka `https://share.streamlit.io`.
-5. Klik `Create app`, pilih repository GitHub, branch `main`, lalu isi `Main file path`:
-
-```txt
-app.py
+```bash
+python src/train_model.py
 ```
 
-6. Klik `Deploy`.
+The training script uses the included tabular dataset, encodes categorical inputs in a scikit-learn pipeline and saves the model and metrics under `models/`. Pass `--help` for dataset, output and tuning options. Use `--model-out` and `--metrics-out` to keep a separate copy of a new run.
 
-## Konfigurasi Penting
+## Project credit
 
-- Pilih Python `3.11` dari `Advanced settings` saat deploy Streamlit Cloud. Community Cloud tidak memakai `runtime.txt` untuk memilih versi Python.
-- `requirements.txt` sudah dikunci pada rentang versi yang cocok untuk model joblib.
-- Tidak ada API key atau secrets yang dibutuhkan.
-- Jika deploy gagal karena dependency, buka log Streamlit Cloud dan pastikan Python memakai `3.11` serta `scikit-learn` yang terpasang berada di versi `1.8.x`.
-
-## Catatan
-
-Aplikasi ini adalah demo klasifikasi cuaca berdasarkan dataset yang tersedia, bukan pengganti informasi cuaca resmi real-time.
+This was a Data Modelling team project. I helped prepare the weather records for the four-class model comparison.
